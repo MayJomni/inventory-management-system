@@ -1,0 +1,51 @@
+
+services:
+
+  # Base de données MySQL
+  database:
+    image: mysql:8.4
+    container_name: inventory-database
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: inventario_db
+      MYSQL_USER: inventario_user
+      MYSQL_PASSWORD: inventario_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$$MYSQL_ROOT_PASSWORD\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # Backend Spring Boot
+  backend:
+    image: inventory-backend:1.0
+    container_name: inventory-backend
+    environment:
+      DB_HOST: database
+      DB_PORT: 3306
+      DB_NAME: inventario_db
+      DB_USER: inventario_user
+      DB_PASSWORD: inventario_password
+      SPRING_DATASOURCE_URL: "jdbc:mysql://database:3306/inventario_db?useSSL=false&allowPublicKeyRetrieval=true"
+    ports:
+      - "8080:8080"
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Frontend Angular avec Nginx
+  frontend:
+    image: inventory-frontend:1.0
+    container_name: inventory-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  mysql_data:

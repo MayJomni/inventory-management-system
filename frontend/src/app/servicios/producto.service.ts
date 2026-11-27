@@ -7,8 +7,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ProductoServicio {
-  private urlBase = "https://inventory-management-system-8exx.onrender.com/inventario-app";
-
+  private urlBase = "/inventario-app";
   constructor(private clientehttp: HttpClient) { }
 
   obtenerProductosLista(): Observable<Producto[]>{
