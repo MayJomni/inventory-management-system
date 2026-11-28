@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -48,6 +47,13 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying with Docker Compose'
+                sh 'docker compose -p inventory-management-system up -d'
+            }
+        }
     }
 
     post {
@@ -59,4 +65,3 @@ pipeline {
         }
     }
 }
-

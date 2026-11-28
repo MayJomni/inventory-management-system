@@ -21,7 +21,7 @@ services:
 
   # Backend Spring Boot
   backend:
-    image: inventory-backend:1.0
+    image: mayjomni/inventory-backend:1.0
     container_name: inventory-backend
     environment:
       DB_HOST: database
@@ -39,7 +39,7 @@ services:
 
   # Frontend Angular avec Nginx
   frontend:
-    image: inventory-frontend:1.0
+    image: mayjomni/inventory-frontend:1.0
     container_name: inventory-frontend
     ports:
       - "4200:80"
