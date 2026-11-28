@@ -1,4 +1,3 @@
-
 FROM jenkins/jenkins:lts-jdk21
 
 USER root
@@ -9,5 +8,10 @@ RUN apt-get update && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-USER jenkins
+# Installer Docker Compose (plugin)
+RUN mkdir -p /usr/local/lib/docker/cli-plugins && \
+    curl -SL https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64 \
+      -o /usr/local/lib/docker/cli-plugins/docker-compose && \
+    chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
 
+USER jenkins
