@@ -10,3 +10,8 @@ scrape_configs:
     metrics_path: /prometheus
     static_configs:
       - targets: ["host.docker.internal:8081"]
+
+  - job_name: "backend"
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["backend:8080"]
