@@ -58,7 +58,7 @@ pipeline {
         stage('Monitoring') {
             steps {
                 echo 'Starting Prometheus and Grafana'
-                sh 'docker compose -p inventory-management-system -f docker-compose.monitoring.yml up -d --build'
+                sh 'docker compose -p inventory-management-system -f docker-compose.monitoring.yml up -d'
             }
         }
     }
