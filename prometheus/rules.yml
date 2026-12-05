@@ -1,0 +1,11 @@
+groups:
+  - name: inventory-alerts
+    rules:
+      - alert: TargetDown
+        expr: up == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Cible {{ $labels.job }} indisponible"
+          description: "{{ $labels.instance }} ne repond plus depuis plus de 30 secondes."

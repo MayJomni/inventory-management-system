@@ -7,13 +7,22 @@ services:
       - "9090:9090"
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    depends_on:
+      - alertmanager
+
+  alertmanager:
+    build: ./alertmanager
+    container_name: inventory-alertmanager
+    restart: unless-stopped
+    ports:
+      - "9093:9093"
 
   grafana:
     image: grafana/grafana
     container_name: inventory-grafana
     restart: unless-stopped
     ports:
-         - "3001:3000"
+      - "3001:3000"
     volumes:
       - grafana_data:/var/lib/grafana
     depends_on:
