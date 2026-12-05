@@ -14,6 +14,23 @@ pipeline {
             }
         }
 
+        stage('SonarQube Analysis') {
+            steps {
+                catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+                    withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+                        sh '''
+                            docker run --rm --volumes-from jenkins -v maven_repo:/root/.m2 \
+                              -w "$WORKSPACE/backend" -e SONAR_TOKEN \
+                              maven:3.9-eclipse-temurin-21 \
+                              mvn -B clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                              -DskipTests -Dsonar.projectKey=inventarios \
+                              -Dsonar.host.url=http://host.docker.internal:9000
+                        '''
+                    }
+                }
+            }
+        }
+
         stage('Build Frontend') {
             steps {
                 echo 'Building Angular frontend'
